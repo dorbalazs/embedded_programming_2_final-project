@@ -1,0 +1,28 @@
+menu "MQTT logger configuration"
+
+    config MQTT_TASK_DELAY_S
+        int "MQTT task delay [s]"
+        default 5
+        range 1 300
+        help
+            Sets the amount of time seconds of how long the MQTT task should sleep before publishing data again.
+
+
+    config BROKER_URL
+        string "MQTT broker URL"
+        default "mqtts://test.mosquitto.org:8883"
+        help
+            Sets the URL of the MQTT data broker. Use one with SSL capbilites!
+
+
+    config BROKER_CERTIFICATE_OVERRIDE
+        string "Broker certificate override"
+        default ""
+        help
+            Please leave empty if broker certificate included from a textfile; otherwise fill in a base64 part of PEM format certificate
+
+    config BROKER_CERTIFICATE_OVERRIDDEN
+        bool
+        default y if BROKER_CERTIFICATE_OVERRIDE != ""
+
+endmenu

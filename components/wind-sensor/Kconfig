@@ -1,0 +1,16 @@
+menu "Wind sensor configuration"
+    
+    config WIND_SENSOR_PIN
+        int "Wind sensor pin"
+        default 27
+        help
+            The pin that the wind sensor output is connected to
+
+    config WIND_SENSOR_TASK_DELAY_MS
+        int "wind sensor task delay [ms]"
+        default 100
+        range 10 2000
+        help
+            Sets the amount of time in milliseconds of how long the wind sensor task should sleep before updating the sensor reading.
+
+endmenu

@@ -1,0 +1,54 @@
+menu "Plugin ADC configuration"
+    
+    config INNER_TEMPERATURE_MIN
+        int "Minimum measured inner temperature"
+        default 10
+
+    config INNER_TEMPERATURE_MAX
+        int "Maximum measured inner temperature"
+        default 30
+
+    config OUTER_TEMPERATURE_MIN
+        int "Minimum measured outer temperature"
+        default -30
+
+    config OUTER_TEMPERATURE_MAX
+        int "Maximum measured outer temperature"
+        default 40
+
+    config ADC_SEMAPHORE_TIMEOUT_MS
+        int "ADC semaphore timeout [ms]"
+        default 10
+        range 10 100
+        help
+            Sets the amount of time in milliseconds after which the ADC result polling should be timed out by the scheduler.
+
+    config ADC_TASK_DELAY_MS
+        int "ADC task delay [ms]"
+        default 100
+        range 10 2000
+        help
+            Sets the amount of time in milliseconds of how long the ADC task should sleep before polling the channels again.
+
+    config NUMBER_OF_CHANNELS
+        int "Number of ADC channels"
+        default 2
+        range 1 6
+        help
+            Sets the number of channels that should be available to the ADC.
+
+    config RUNNING_AVERAGE_BUF_SIZE_MAX
+        int "Maximum available buffer size for the running average filter"
+        default 20
+        range 1 100
+        help
+            Sets the maximum allowed buffer size in samples for the running average filter
+
+    config HYSTERESIS
+        int "Hysteresis"
+        default 50
+        range 1 100
+        help
+            Sets the amount of hysteresis used by the running hysteresis algorithm to remove jitter
+
+endmenu
